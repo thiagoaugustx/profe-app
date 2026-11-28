@@ -12,6 +12,7 @@ permissions:
 jobs:
   verificar:
     runs-on: windows-2025
+
     steps:
       - uses: actions/checkout@v7
         with:
@@ -33,8 +34,14 @@ jobs:
           $env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(48))")
           python manage.py check
 
-      - name: Testar acesso por e-mail
+      - name: Verificar migrations pendentes
         shell: pwsh
         run: |
           $env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(48))")
-          python manage.py test accounts
+          python manage.py makemigrations --check --dry-run
+
+      - name: Executar testes automatizados
+        shell: pwsh
+        run: |
+          $env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(48))")
+          python manage.py test -v 2

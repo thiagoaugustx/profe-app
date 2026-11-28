@@ -25,6 +25,7 @@ configuração e inicie o servidor:
 
 ```powershell
 $env:DJANGO_SECRET_KEY = (.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))")
+$env:DJANGO_DEBUG = "1"
 .\.venv\Scripts\python.exe .\manage.py check
 .\.venv\Scripts\python.exe .\manage.py runserver 127.0.0.1:8000
 ```

@@ -35,3 +35,10 @@ A chave fica disponível apenas na sessão em que foi gerada.
 
 As primeiras migrations aguardam a decisão sobre autenticação e modelo de
 usuário. O aviso de migrations pendentes é esperado ao testar a página inicial.
+## Verificação automática
+
+O fluxo [Verificar Django](https://github.com/thiagoaugustx/profe-app/actions/workflows/verificar-django.yml)
+roda a cada push na `main` e a cada atualização de um pull request para a `main`.
+
+Ele instala as dependências, confere os pacotes com `pip check` e valida
+a configuração do Django com `manage.py check`.

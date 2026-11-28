@@ -1,0 +1,13 @@
+# Ambiente virtual e cache do Python
+.venv/
+__pycache__/
+*.pyc
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+
+# Banco de desenvolvimento e arquivos auxiliares
+db.sqlite3
+db.sqlite3-*

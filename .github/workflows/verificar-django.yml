@@ -32,3 +32,9 @@ jobs:
         run: |
           $env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(48))")
           python manage.py check
+
+      - name: Testar acesso por e-mail
+        shell: pwsh
+        run: |
+          $env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(48))")
+          python manage.py test accounts

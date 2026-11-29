@@ -1,4 +1,4 @@
-
+﻿
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.core.exceptions import ValidationError
@@ -301,7 +301,7 @@ class MaterialCreateTests(TestCase):
 
         self.assertRedirects(
             response,
-            reverse("accounts:home"),
+            reverse("materials:list"),
         )
 
         self.assertEqual(Material.objects.count(), 1)
@@ -343,7 +343,7 @@ class MaterialCreateTests(TestCase):
 
         self.assertRedirects(
             response,
-            reverse("accounts:home"),
+            reverse("materials:list"),
         )
 
         material = Material.objects.get()
@@ -463,7 +463,7 @@ class MaterialEditTests(TestCase):
 
         self.assertRedirects(
             response,
-            reverse("accounts:home"),
+            reverse("materials:list"),
         )
 
         self.material.refresh_from_db()
@@ -538,7 +538,7 @@ class MaterialEditTests(TestCase):
 
         self.assertRedirects(
             response,
-            reverse("accounts:home"),
+            reverse("materials:list"),
         )
 
         self.material.refresh_from_db()

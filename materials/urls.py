@@ -7,6 +7,12 @@ app_name = "materials"
 
 urlpatterns = [
     path(
+        "",
+        views.material_list,
+        name="list",
+    ),
+
+    path(
         "create/",
         views.material_create,
         name="create",

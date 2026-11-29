@@ -10,6 +10,7 @@
     <h1>Bem-vindo ao Profê!</h1>
 
     <p>Você está autenticado como {{ user.email }}.</p>
+    <a href="{% url 'materials:create' %}">Cadastrar material pedagógico</a>
 
     <form method="post" action="{% url 'accounts:logout' %}">
         {% csrf_token %}

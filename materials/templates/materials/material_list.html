@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha biblioteca | Profê</title>
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Minha biblioteca</h1>
+
+        <p>Consulte seus materiais pedagógicos.</p>
+
+        <a href="{% url 'materials:create' %}">
+            Novo material
+        </a>
+
+        <form method="get" action="{% url 'materials:list' %}">
+
+            {{ filter_form.as_p }}
+
+            <button type="submit">
+                Filtrar
+            </button>
+
+            <a href="{% url 'materials:list' %}">
+                Limpar filtros
+            </a>
+
+        </form>
+
+        <p>
+            {{ page_obj.paginator.count }}
+            material(is) encontrado(s).
+        </p>
+
+        <hr>
+
+        {% for material in page_obj %}
+
+            <article>
+
+                <h2>{{ material.title }}</h2>
+
+                <p>
+                    Disciplina: {{ material.get_subject_display }}
+                </p>
+
+                <p>
+                    Tipo: {{ material.get_material_type_display }}
+                </p>
+
+                <p>
+                    Atualizado em:
+                    {{ material.updated_at|date:"d/m/Y H:i" }}
+                </p>
+
+                <a href="{% url 'materials:edit' material.pk %}">
+                    Editar material
+                </a>
+
+            </article>
+
+            <hr>
+
+        {% empty %}
+
+            <p>Nenhum material encontrado.</p>
+
+        {% endfor %}
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <nav aria-label="Paginação dos materiais">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="{% querystring page=1 %}">
+                        Primeira
+                    </a>
+
+                    <a href="{% querystring page=page_obj.previous_page_number %}">
+                        Anterior
+                    </a>
+
+                {% endif %}
+
+                <span>
+                    Página {{ page_obj.number }}
+                    de {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+
+                    <a href="{% querystring page=page_obj.next_page_number %}">
+                        Próxima
+                    </a>
+
+                    <a href="{% querystring page=page_obj.paginator.num_pages %}">
+                        Última
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+        <a href="{% url 'accounts:home' %}">
+            Voltar
+        </a>
+
+    </main>
+
+</body>
+</html>

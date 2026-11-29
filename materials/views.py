@@ -2,9 +2,10 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
-from .forms import MaterialForm
+from .forms import MaterialFilterForm, MaterialForm
 from .models import Material
 
+from django.core.paginator import Paginator
 
 @login_required
 @require_http_methods(["GET", "POST"])
@@ -18,7 +19,7 @@ def material_create(request):
             material.owner = request.user
             material.save()
 
-            return redirect("accounts:home")
+            return redirect("materials:list")
 
     else:
         form = MaterialForm()
@@ -51,7 +52,7 @@ def material_edit(request, pk):
         if form.is_valid():
             form.save()
 
-            return redirect("accounts:home")
+            return redirect("materials:list")
 
     else:
         form = MaterialForm(instance=material)
@@ -62,5 +63,56 @@ def material_edit(request, pk):
         {
             "form": form,
             "page_title": "Editar material pedagógico",
+        },
+    )
+
+
+
+@login_required
+@require_http_methods(["GET"])
+def material_list(request):
+
+    materials = Material.objects.filter(
+        owner=request.user,
+    ).order_by("-updated_at", "-pk")
+
+    filter_form = MaterialFilterForm(request.GET)
+
+    if filter_form.is_valid():
+
+        q = filter_form.cleaned_data["q"]
+        subject = filter_form.cleaned_data["subject"]
+        material_type = filter_form.cleaned_data["material_type"]
+
+        if q:
+            materials = materials.filter(
+                title__icontains=q
+            )
+
+        if subject:
+            materials = materials.filter(
+                subject=subject
+            )
+
+        if material_type:
+            materials = materials.filter(
+                material_type=material_type
+            )
+
+    else:
+        materials = materials.none()
+
+    paginator = Paginator(materials, 10)
+
+    page_number = request.GET.get("page")
+
+    page_obj = paginator.get_page(page_number)
+
+    return render(
+        request,
+        "materials/material_list.html",
+        {
+            "page_obj": page_obj,
+            "filter_form": filter_form,
         },
     )

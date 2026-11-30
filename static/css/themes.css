@@ -1,0 +1,76 @@
+
+/* ========================================
+   PROFÊ — SISTEMA DE TEMAS
+   DEC-004
+   ======================================== */
+
+/* Tema claro */
+
+:root {
+    color-scheme: light;
+}
+
+/* ========================================
+   TEMA ESCURO
+   ======================================== */
+
+:root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    /* Identidade visual */
+
+    --color-primary: #24534A;
+    --color-primary-hover: #30665A;
+    --color-primary-light: #294A3D;
+
+    --color-secondary: #88B65C;
+    --color-accent: #D8C39B;
+
+    /* Superfícies */
+
+    --color-background: #121C1B;
+    --color-surface: #202E2B;
+    --color-surface-muted: #263632;
+    --color-institutional: #182522;
+    --color-sidebar: #182522;
+
+    /* Textos */
+
+    --color-text: #E8EFEB;
+    --color-text-muted: #A7B7B0;
+    --color-text-inverse: #FFFFFF;
+
+    /* Links */
+
+    --color-link: #B7D99D;
+    --color-link-hover: #D5E9C5;
+
+    /* Bordas */
+
+    --color-border: #344642;
+    --color-border-input: #71877E;
+
+    /* Estados */
+
+    --color-success: #A3D9B1;
+    --color-success-bg: #203D2D;
+
+    --color-error: #FDA29B;
+    --color-error-bg: #452523;
+
+    --color-warning: #F5D28A;
+    --color-warning-bg: #41351F;
+
+    --color-info: #A4CAFE;
+    --color-info-bg: #23364D;
+
+    /* Sombras */
+
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 16%);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 24%);
+
+    /* Acessibilidade */
+
+    --color-focus: #B7D99D;
+}

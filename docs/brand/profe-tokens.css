@@ -1,0 +1,25 @@
+/* Profê | tokens preliminares de identidade v1.1 */
+:root {
+  --profe-primary: #0D4E49;
+  --profe-brand: #88B65C;
+  --profe-cream: #FBF7F0;
+  --profe-workspace: #FCFCFC;
+  --profe-gold: #D8C39B;
+  --profe-surface: #FFFFFF;
+  --profe-highlight: #E5F2E9;
+  --profe-text: #17282C;
+  --profe-muted: #52606A;
+  --profe-border: #DDE5E1;
+  --profe-focus: #0D4E49;
+  --profe-error: #B42318;
+  --profe-font-ui: 'Inter', system-ui, sans-serif;
+  --profe-font-editorial: 'EB Garamond', Georgia, serif;
+  --profe-radius-sm: 8px;
+  --profe-radius-md: 12px;
+  --profe-space-1: 4px;
+  --profe-space-2: 8px;
+  --profe-space-3: 12px;
+  --profe-space-4: 16px;
+  --profe-space-6: 24px;
+  --profe-space-8: 32px;
+}

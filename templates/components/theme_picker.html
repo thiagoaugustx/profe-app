@@ -1,0 +1,156 @@
+
+<details class="theme-picker"
+         data-theme-picker
+         hidden>
+
+    <summary class="theme-picker__trigger">
+
+        <!-- Ícone do modo claro -->
+
+        <svg class="theme-picker__icon theme-picker__icon--light"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+            <path d="m4.9 4.9 1.4 1.4m11.4 11.4 1.4 1.4"/>
+            <path d="m19.1 4.9-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+
+        </svg>
+
+        <!-- Ícone do modo escuro -->
+
+        <svg class="theme-picker__icon theme-picker__icon--dark"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+                     9 9 0 1 0 20.9 13.35Z"/>
+
+        </svg>
+
+        <!-- Ícone do modo automático -->
+
+        <svg class="theme-picker__icon theme-picker__icon--system"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <rect x="3" y="4" width="18" height="13" rx="2"/>
+            <path d="M12 17v4M8 21h8"/>
+
+        </svg>
+
+        <span class="sr-only" data-theme-label>
+            Aparência
+        </span>
+
+    </summary>
+
+    <div class="theme-picker__menu"
+         role="group"
+         aria-label="Tema da interface">
+
+        <span class="theme-picker__heading">
+            Aparência
+        </span>
+
+        <!-- Claro -->
+
+        <button type="button"
+                class="theme-picker__option"
+                data-theme-option="light"
+                aria-pressed="false">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+                <path d="m5 5 1.5 1.5m11 11L19 19"/>
+                <path d="m19 5-1.5 1.5m-11 11L5 19"/>
+
+            </svg>
+
+            <span>Claro</span>
+
+            <span class="theme-picker__check"
+                  aria-hidden="true">✓</span>
+
+        </button>
+
+        <!-- Escuro -->
+
+        <button type="button"
+                class="theme-picker__option"
+                data-theme-option="dark"
+                aria-pressed="false">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+                         9 9 0 1 0 20.9 13.35Z"/>
+
+            </svg>
+
+            <span>Escuro</span>
+
+            <span class="theme-picker__check"
+                  aria-hidden="true">✓</span>
+
+        </button>
+
+        <!-- Automático -->
+
+        <button type="button"
+                class="theme-picker__option"
+                data-theme-option="system"
+                aria-pressed="false">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="4" width="18" height="13" rx="2"/>
+                <path d="M12 17v4M8 21h8"/>
+
+            </svg>
+
+            <span>Automático</span>
+
+            <span class="theme-picker__check"
+                  aria-hidden="true">✓</span>
+
+        </button>
+
+    </div>
+
+</details>

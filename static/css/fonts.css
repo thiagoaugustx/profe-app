@@ -1,0 +1,48 @@
+
+/* ========================================
+   PROFÊ — TIPOGRAFIA OFICIAL
+   ======================================== */
+
+/* Inter — Normal */
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter/Inter-VariableFont_opsz,wght.ttf")
+         format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Inter — Itálico */
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter/Inter-Italic-VariableFont_opsz,wght.ttf")
+         format("truetype");
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* EB Garamond — Normal */
+
+@font-face {
+    font-family: "EB Garamond";
+    src: url("../fonts/eb-garamond/EBGaramond-VariableFont_wght.ttf")
+         format("truetype");
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+/* EB Garamond — Itálico */
+
+@font-face {
+    font-family: "EB Garamond";
+    src: url("../fonts/eb-garamond/EBGaramond-Italic-VariableFont_wght.ttf")
+         format("truetype");
+    font-style: italic;
+    font-weight: 400 800;
+    font-display: swap;
+}

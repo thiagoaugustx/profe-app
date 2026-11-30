@@ -1,0 +1,57 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D4E49">
+
+    <title>{% block title %}Profê{% endblock %}</title>
+
+    <!-- Sistema de temas -->
+
+    <script src="{% static 'js/theme.js' %}"></script>
+
+    <!-- Identidade visual -->
+
+    <link rel="icon"
+          type="image/x-icon"
+          href="{% static 'images/brand/favicon.ico' %}">
+
+    <link rel="apple-touch-icon"
+          href="{% static 'images/brand/icone-app-512.png' %}">
+
+    <!-- Tipografia -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/fonts.css' %}">
+
+    <!-- Design System -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/tokens.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/themes.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/base.css' %}">
+
+    <!-- Estilos específicos -->
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    {% block body %}{% endblock %}
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

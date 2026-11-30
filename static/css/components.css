@@ -1,0 +1,293 @@
+
+/* ========================================
+   PROFÊ — COMPONENTES COMPARTILHADOS
+   ======================================== */
+
+/* Cabeçalho de página */
+
+.page-heading {
+    margin-bottom: var(--space-7);
+}
+
+.page-heading h1 {
+    margin-bottom: var(--space-2);
+
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* ========================================
+   BOTÕES
+   ======================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Botão primário */
+
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: var(--color-text-inverse);
+}
+
+/* Botão secundário */
+
+.btn--secondary {
+    background: var(--color-surface);
+    color: var(--color-link);
+    border-color: var(--color-border-input);
+}
+
+.btn--secondary:hover {
+    background: var(--color-primary-light);
+    border-color: var(--color-link);
+    color: var(--color-link);
+}
+
+/* Botão desabilitado */
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Grupo de ações */
+
+.action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.card {
+    min-width: 0;
+    padding: var(--space-6);
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.card h2 {
+    margin-bottom: var(--space-3);
+}
+
+.card p {
+    color: var(--color-text-muted);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 480px) {
+
+    .card {
+        padding: var(--space-4);
+    }
+
+    .action-group > .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   SELETOR DE TEMAS
+   ======================================== */
+
+.theme-picker {
+    position: relative;
+}
+
+/* Botão de abertura */
+
+.theme-picker__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+    list-style: none;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.theme-picker__trigger::-webkit-details-marker {
+    display: none;
+}
+
+.theme-picker__trigger::marker {
+    content: "";
+}
+
+.theme-picker__trigger:hover,
+.theme-picker[open] .theme-picker__trigger {
+    background: var(--color-primary-light);
+    color: var(--color-link);
+}
+
+/* Ícones */
+
+.theme-picker svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.theme-picker__icon {
+    display: none;
+}
+
+:root[data-theme-preference="light"]
+.theme-picker__icon--light,
+
+:root[data-theme-preference="dark"]
+.theme-picker__icon--dark,
+
+:root[data-theme-preference="system"]
+.theme-picker__icon--system {
+    display: block;
+}
+
+/* Menu */
+
+.theme-picker__menu {
+    position: absolute;
+
+    top: calc(100% + var(--space-2));
+    right: 0;
+
+    z-index: 50;
+
+    width: 200px;
+    max-width: calc(100vw - 32px);
+
+    padding: var(--space-2);
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+/* Título do menu */
+
+.theme-picker__heading {
+    display: block;
+
+    padding: var(--space-2) var(--space-3);
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Opções */
+
+.theme-picker__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: var(--space-3);
+
+    background: transparent;
+    color: var(--color-text);
+
+    border: 0;
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-size-sm);
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.theme-picker__option:hover {
+    background: var(--color-surface-muted);
+}
+
+.theme-picker__option[aria-pressed="true"] {
+    background: var(--color-primary-light);
+    color: var(--color-link);
+
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Indicador da opção selecionada */
+
+.theme-picker__check {
+    margin-left: auto;
+    visibility: hidden;
+}
+
+.theme-picker__option[aria-pressed="true"]
+.theme-picker__check {
+    visibility: visible;
+}

@@ -1,26 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Área do professor | Profê</title>
-</head>
-<body>
+
+{% extends "layouts/app.html" %}
+
+{% block title %}Dashboard | Profê{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
 
     <h1>Bem-vindo ao Profê!</h1>
 
-    <p>Você está autenticado como {{ user.email }}.</p>
-    <a href="{% url 'materials:create' %}">Cadastrar material pedagógico</a>
+    <p>
+        Seu espaço de trabalho pedagógico.
+    </p>
 
-    <a href="{% url 'materials:list' %}">
-        Minha biblioteca
-    </a>
+</section>
 
-    <form method="post" action="{% url 'accounts:logout' %}">
-        {% csrf_token %}
+<section class="card"
+         aria-labelledby="quick-actions-title">
 
-        <button type="submit">Sair</button>
-    </form>
+    <h2 id="quick-actions-title">
+        Acesso rápido
+    </h2>
 
-</body>
-</html>
+    <p>
+        Organize, adapte e reutilize seus materiais pedagógicos.
+    </p>
+
+    <div class="action-group">
+
+        <a href="{% url 'materials:create' %}"
+           class="btn btn--primary">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 aria-hidden="true">
+
+                <path d="M12 5v14M5 12h14"/>
+
+            </svg>
+
+            Novo material
+
+        </a>
+
+        <a href="{% url 'materials:list' %}"
+           class="btn btn--secondary">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+
+            </svg>
+
+            Minha biblioteca
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

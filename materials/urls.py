@@ -1,3 +1,4 @@
+
 from django.urls import path
 
 from . import views
@@ -22,5 +23,17 @@ urlpatterns = [
         "<int:pk>/edit/",
         views.material_edit,
         name="edit",
+    ),
+
+    path(
+        "<int:pk>/duplicate/",
+        views.material_duplicate,
+        name="duplicate",
+    ),
+
+        path(
+        "<int:pk>/copy/",
+        views.material_copy,
+        name="copy",
     ),
 ]

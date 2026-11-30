@@ -63,6 +63,21 @@
                     Editar material
                 </a>
 
+                <form method="post"
+                    action="{% url 'materials:duplicate' material.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Duplicar material
+                    </button>
+
+                </form>
+
+                <a href="{% url 'materials:copy' material.pk %}">
+                    Copiar conteúdo
+                </a>
+
             </article>
 
             <hr>

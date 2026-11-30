@@ -40,3 +40,8 @@
 </div>
 
 {% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static 'js/navigation.js' %}" defer></script>
+{% endblock %}

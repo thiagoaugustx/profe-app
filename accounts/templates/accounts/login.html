@@ -1,24 +1,211 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Profê</title>
-</head>
-<body>
 
-    <h1>Profê</h1>
-    <h2>Acessar sua conta</h2>
+{% extends "base.html" %}
+{% load static %}
 
-    <form method="post">
-        {% csrf_token %}
+{% block title %}Entrar | Profê{% endblock %}
 
-        {{ form.as_p }}
+{% block body_class %}login-body{% endblock %}
 
-        <input type="hidden" name="next" value="{{ next }}">
+{% block extra_css %}
 
-        <button type="submit">Entrar</button>
-    </form>
+    {{ block.super }}
 
-</body>
-</html>
+    <link rel="stylesheet"
+          href="{% static 'css/components.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/login.css' %}">
+
+{% endblock %}
+
+{% block body %}
+
+<main class="login-layout">
+
+    <!-- Apresentação institucional -->
+
+    <section class="login-brand"
+             aria-label="Conheça o Profê">
+
+        <div class="login-brand__header">
+
+            <img src="{% static 'images/brand/logotipo-branca.png' %}"
+                 alt="Profê"
+                 class="login-brand__logo">
+
+        </div>
+
+        <div class="login-brand__content">
+
+            <p class="login-brand__headline">
+                Mais tempo<br>
+                para ensinar.
+            </p>
+
+            <div class="login-brand__accent"
+                 aria-hidden="true"></div>
+
+            <p class="login-brand__description">
+                Seu espaço de trabalho pedagógico.
+                Organize seus materiais e simplifique
+                sua rotina profissional.
+            </p>
+
+        </div>
+
+        <footer class="login-brand__footer">
+
+            Desenvolvido para professores.
+
+        </footer>
+
+    </section>
+
+    <!-- Área de autenticação -->
+
+    <section class="login-auth"
+             aria-labelledby="login-title">
+
+        <div class="login-auth__toolbar">
+
+            {% include "components/theme_picker.html" %}
+
+        </div>
+
+        <div class="login-auth__content">
+
+            <div class="login-heading">
+
+                <h1 id="login-title">Bem-vindo!</h1>
+
+                <p>Acesse sua conta para continuar.</p>
+
+            </div>
+
+            <form method="post"
+                  class="login-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+
+                    <div class="login-alert"
+                         role="alert">
+
+                        <strong>Não foi possível entrar.</strong>
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Campo de e-mail -->
+
+                <div class="login-field">
+
+                    {{ form.username.label_tag }}
+
+                    {{ form.username }}
+
+                    {% if form.username.errors %}
+
+                        {{ form.username.errors }}
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Campo de senha -->
+
+                <div class="login-field">
+
+                    {{ form.password.label_tag }}
+
+
+                <div class="login-password">
+
+                    {{ form.password }}
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle
+                            aria-label="Mostrar senha"
+                            aria-controls="id_password"
+                            hidden>
+
+                        <svg data-password-show
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+
+                        </svg>
+
+                        <svg data-password-hide
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            hidden>
+
+                            <path d="m3 3 18 18"/>
+                            <path d="M10.6 10.7a2 2 0 0 0 2.7 2.7"/>
+                            <path d="M9.8 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3 3.8"/>
+                            <path d="M6 6.5A16 16 0 0 0 2 12s3.6 7 10 7a11 11 0 0 0 5-1.3"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+
+                    {% if form.password.errors %}
+
+                        {{ form.password.errors }}
+
+                    {% endif %}
+
+                </div>
+
+                <input type="hidden"
+                       name="next"
+                       value="{{ next }}">
+
+                <button type="submit"
+                        class="btn btn--primary login-submit">
+
+                    Entrar
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <footer class="login-auth__footer">
+
+            Profê · Mais tempo para ensinar.
+
+        </footer>
+
+    </section>
+
+</main>
+
+{% endblock %}
+{% block extra_js %}
+
+    <script src="{% static 'js/login.js' %}" defer></script>
+
+{% endblock %}

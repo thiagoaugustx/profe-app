@@ -1,0 +1,71 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Copiar material | Profê</title>
+
+<script src="{% static 'materials/js/copy_material.js' %}" defer></script>
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Copiar material pedagógico</h1>
+
+        <h2>{{ material.title }}</h2>
+
+        <p>
+            Disciplina: {{ material.get_subject_display }}
+        </p>
+
+        <p>
+            Tipo: {{ material.get_material_type_display }}
+        </p>
+
+        <p>
+            Copie o conteúdo abaixo e cole no Word
+            ou em outro editor de texto.
+        </p>
+
+        <label for="material-content">
+            Conteúdo do material:
+        </label>
+
+        <textarea
+            id="material-content"
+            rows="15"
+            cols="60"
+            readonly
+        >
+{{ material.content }}</textarea>
+
+        <div>
+
+            <button type="button" id="copy-button">
+                Copiar conteúdo
+            </button>
+
+        </div>
+
+        <p id="copy-status" role="status"></p>
+
+        <p>
+            O conteúdo será copiado como texto simples.
+        </p>
+
+        <a href="{% url 'materials:list' %}">
+            Voltar para a biblioteca
+        </a>
+
+    </main>
+
+</body>
+</html>

@@ -116,3 +116,47 @@ def material_list(request):
             "filter_form": filter_form,
         },
     )
+
+@login_required
+@require_http_methods(["POST"])
+def material_duplicate(request, pk):
+
+    original = get_object_or_404(
+        Material,
+        pk=pk,
+        owner=request.user,
+    )
+
+    prefix = "Cópia de "
+
+    max_length = Material._meta.get_field("title").max_length
+
+    duplicate = Material.objects.create(
+        owner=request.user,
+        title=(prefix + original.title)[:max_length],
+        subject=original.subject,
+        material_type=original.material_type,
+        content=original.content,
+    )
+
+    return redirect(
+        "materials:edit",
+        pk=duplicate.pk,
+    )
+@login_required
+@require_http_methods(["GET"])
+def material_copy(request, pk):
+
+    material = get_object_or_404(
+        Material,
+        pk=pk,
+        owner=request.user,
+    )
+
+    return render(
+        request,
+        "materials/material_copy.html",
+        {
+            "material": material,
+        },
+    )

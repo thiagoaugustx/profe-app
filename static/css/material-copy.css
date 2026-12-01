@@ -1,0 +1,338 @@
+
+/* ========================================
+   PROFÊ — CÓPIA DE CONTEÚDO PEDAGÓGICO
+   ======================================== */
+
+.material-copy {
+    width: 100%;
+    max-width: 960px;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+/* Cabeçalho */
+
+.copy-heading {
+    margin-bottom: var(--space-6);
+}
+
+.copy-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    min-height: 44px;
+    margin-bottom: var(--space-3);
+
+    color: var(--color-link);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+}
+
+.copy-back:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+}
+
+.copy-back svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Identificação do material */
+
+.copy-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    padding: var(--space-6);
+}
+
+.copy-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+
+    padding-bottom: var(--space-5);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.copy-summary__icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    background: var(--color-primary-light);
+    color: var(--color-link);
+
+    border-radius: var(--radius-md);
+}
+
+.copy-summary__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.copy-summary__info {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: var(--space-2);
+}
+
+.copy-summary__info h2 {
+    margin: 0;
+
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+
+    overflow-wrap: anywhere;
+}
+
+.copy-summary__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.copy-tag {
+    padding: var(--space-1) var(--space-2);
+
+    background: var(--color-primary-light);
+    color: var(--color-link);
+
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.copy-summary__date {
+    margin: 0;
+
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Área de conteúdo */
+
+.copy-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.copy-content__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+}
+
+.copy-content__heading label {
+    color: var(--color-text);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.copy-readonly {
+    padding: var(--space-1) var(--space-2);
+
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-xs);
+}
+
+.copy-textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 360px;
+
+    padding: var(--space-5);
+
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+
+    resize: vertical;
+    overflow-wrap: anywhere;
+}
+
+/* Orientações */
+
+.copy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    padding: var(--space-4);
+
+    background: var(--color-surface-muted);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.copy-note svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    color: var(--color-link);
+}
+
+.copy-note p {
+    margin: 0;
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+}
+
+/* Mensagens de retorno */
+
+.copy-card .copy-status {
+    margin: 0;
+
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
+}
+
+.copy-status:not(:empty) {
+    padding: var(--space-3);
+
+    background: var(--color-surface-muted);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+/* Ações */
+
+.copy-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    .copy-heading {
+        margin-bottom: var(--space-5);
+    }
+
+    .copy-heading p {
+        font-size: var(--font-size-sm);
+    }
+
+    .copy-card {
+        padding: var(--space-4);
+        gap: var(--space-4);
+    }
+
+    .copy-summary {
+        gap: var(--space-3);
+        padding-bottom: var(--space-4);
+    }
+
+    .copy-summary__icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .copy-summary__icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .copy-summary__info h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .copy-summary__meta {
+        font-size: var(--font-size-xs);
+    }
+
+    .copy-textarea {
+        min-height: 300px;
+        padding: var(--space-3);
+    }
+
+    .copy-note {
+        padding: var(--space-3);
+    }
+
+    .copy-note p {
+        font-size: var(--font-size-xs);
+    }
+
+    .copy-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+    }
+
+    .copy-actions .btn {
+        width: 100%;
+    }
+
+}
+
+/* ========================================
+   RETORNO DA OPERAÇÃO DE CÓPIA
+   ======================================== */
+
+.copy-card .copy-status[data-state="success"] {
+
+    background: var(--color-success-bg);
+    color: var(--color-success);
+
+    border-color: var(--color-success);
+
+}
+
+.copy-card .copy-status[data-state="error"] {
+
+    background: var(--color-error-bg);
+    color: var(--color-error);
+
+    border-color: var(--color-error);
+
+}

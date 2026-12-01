@@ -6,6 +6,20 @@ from .models import Material
 
 class MaterialForm(forms.ModelForm):
 
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        self.fields["subject"].choices = [
+            ("", "Selecione a disciplina"),
+            *Material.Subject.choices,
+        ]
+
+        self.fields["material_type"].choices = [
+            ("", "Selecione o tipo"),
+            *Material.MaterialType.choices,
+        ]
+
     class Meta:
         model = Material
 
@@ -16,9 +30,44 @@ class MaterialForm(forms.ModelForm):
             "content",
         ]
 
+        labels = {
+            "title": "Título do material",
+            "subject": "Disciplina",
+            "material_type": "Tipo de material",
+            "content": "Texto do material",
+        }
+
         widgets = {
+            "title": forms.TextInput(
+                attrs={
+                    "class": "form-input",
+                    "placeholder": "Ex.: Atividade de multiplicação",
+                    "autocomplete": "off",
+                }
+            ),
+
+            "subject": forms.Select(
+                attrs={
+                    "class": "form-select",
+                }
+            ),
+
+            "material_type": forms.Select(
+                attrs={
+                    "class": "form-select",
+                }
+            ),
+
             "content": forms.Textarea(
-                attrs={"rows": 10}
+                attrs={
+                    "class": "form-textarea",
+                    "rows": 16,
+                    "placeholder": (
+                        "Escreva ou cole o conteúdo "
+                        "do seu material pedagógico..."
+                    ),
+                    "spellcheck": "true",
+                }
             ),
         }
 

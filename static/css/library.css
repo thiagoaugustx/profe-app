@@ -1,0 +1,669 @@
+
+/* ========================================
+   PROFÊ — BIBLIOTECA PEDAGÓGICA
+   ======================================== */
+
+/* Cabeçalho */
+
+.library-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.library-new {
+    flex-shrink: 0;
+}
+
+/* ========================================
+   PESQUISA E FILTROS
+   ======================================== */
+
+.library-filters {
+    margin-bottom: var(--space-7);
+}
+
+.library-filters h2 {
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.library-filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.library-filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.library-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--space-2);
+}
+
+.library-field label {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.library-field .form-input,
+.library-field .form-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: var(--space-3);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+
+    transition: border-color var(--transition-fast);
+}
+
+.library-field .form-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.library-field .form-select {
+    cursor: pointer;
+}
+
+.library-field .form-input:hover,
+.library-field .form-select:hover {
+    border-color: var(--color-link);
+}
+
+/* Campo de pesquisa */
+
+.library-search {
+    position: relative;
+}
+
+.library-search > svg {
+    position: absolute;
+
+    top: 50%;
+    left: var(--space-3);
+
+    width: 20px;
+    height: 20px;
+
+    transform: translateY(-50%);
+
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.library-search .form-input {
+    padding-left: var(--space-8);
+}
+
+/* Ações de filtragem */
+
+.library-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* ========================================
+   RESULTADOS
+   ======================================== */
+
+.library-results {
+    min-width: 0;
+}
+
+.library-results__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.library-results__header h2 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.library-count {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.library-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* ========================================
+   CARD DO MATERIAL
+   ======================================== */
+
+.library-material {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-5);
+    padding: var(--space-5);
+
+    transition: border-color var(--transition-fast);
+}
+
+.library-material:hover {
+    border-color: var(--color-border-input);
+}
+
+.library-material__main {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+
+    min-width: 0;
+    gap: var(--space-4);
+}
+
+/* Ícone */
+
+.library-material__icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: var(--color-primary-light);
+    color: var(--color-link);
+
+    border-radius: var(--radius-md);
+}
+
+.library-material__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Informações */
+
+.library-material__info {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: var(--space-2);
+}
+
+.library-material__info h3 {
+    margin: 0;
+
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+
+    overflow-wrap: anywhere;
+}
+
+.library-material__info h3 a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.library-material__info h3 a:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+}
+
+/* Disciplina e tipo */
+
+.library-material__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+}
+
+.library-tag {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: var(--space-1) var(--space-2);
+
+    background: var(--color-primary-light);
+    color: var(--color-link);
+
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    overflow-wrap: anywhere;
+}
+
+.library-material__type {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* Data de atualização */
+
+.library-material__date {
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   AÇÕES DOS MATERIAIS
+   ======================================== */
+
+.library-material__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+}
+
+.library-duplicate-form {
+    margin: 0;
+}
+
+.library-action {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    white-space: nowrap;
+}
+
+.library-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ========================================
+   ESTADOS VAZIOS
+   ======================================== */
+
+.library-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--space-3);
+    padding: var(--space-10) var(--space-5);
+
+    text-align: center;
+}
+
+.library-empty__icon {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: var(--space-2);
+
+    background: var(--color-primary-light);
+    color: var(--color-link);
+
+    border-radius: var(--radius-full);
+}
+
+.library-empty__icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.library-empty h3 {
+    margin: 0;
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.library-empty p {
+    max-width: 420px;
+    margin: 0 0 var(--space-3);
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+/* ========================================
+   MENSAGENS DE ERRO
+   ======================================== */
+
+.library-alert {
+    padding: var(--space-4);
+
+    background: var(--color-error-bg);
+    color: var(--color-error);
+
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}
+
+.library-filter-form .errorlist {
+    margin: 0;
+    padding: 0;
+
+    color: var(--color-error);
+
+    font-size: var(--font-size-xs);
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+.library-field [aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+/* ========================================
+   PAGINAÇÃO
+   ======================================== */
+
+.library-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+}
+
+.library-pagination__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.library-pagination__info {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVIDADE — NOTEBOOK E TABLET
+   ======================================== */
+
+@media (max-width: 1199px) {
+
+    .library-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .library-field--search {
+        grid-column: 1 / -1;
+    }
+
+    .library-material {
+        align-items: stretch;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .library-material__actions {
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--color-border);
+    }
+
+}
+
+/* ========================================
+   RESPONSIVIDADE — MOBILE
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    .library-heading {
+        align-items: stretch;
+        flex-direction: column;
+
+        margin-bottom: var(--space-5);
+    }
+
+    .library-heading h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .library-heading p {
+        font-size: var(--font-size-sm);
+    }
+
+    .library-new {
+        width: 100%;
+    }
+
+    .library-filters {
+        margin-bottom: var(--space-5);
+        padding: var(--space-4);
+    }
+
+    .library-filters h2 {
+        margin-bottom: var(--space-4);
+        font-size: var(--font-size-base);
+    }
+
+    .library-filter-form {
+        gap: var(--space-4);
+    }
+
+    .library-filter-grid {
+        gap: var(--space-3);
+    }
+
+    .library-field label {
+        font-size: var(--font-size-xs);
+    }
+
+    .library-filter-actions > * {
+        flex: 1;
+    }
+
+    .library-results__header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+
+    .library-results__header h2 {
+        font-size: var(--font-size-base);
+    }
+
+    .library-count {
+        font-size: var(--font-size-xs);
+    }
+
+    .library-material {
+        padding: var(--space-4);
+        gap: var(--space-3);
+    }
+
+    .library-material__main {
+        gap: var(--space-3);
+    }
+
+    .library-material__icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .library-material__icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .library-material__info h3 {
+        font-size: var(--font-size-sm);
+    }
+
+    .library-material__actions {
+        gap: var(--space-2);
+    }
+
+    .library-material__actions > * {
+        flex: 1 1 auto;
+    }
+
+    .library-material__actions .library-action {
+        width: 100%;
+        padding-inline: var(--space-2);
+    }
+
+    .library-empty {
+        padding: var(--space-8) var(--space-4);
+    }
+
+    .library-pagination {
+        justify-content: center;
+        gap: var(--space-3);
+    }
+
+    .library-pagination__group {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .library-pagination__group:empty {
+        display: none;
+    }
+
+}
+
+/* Telas compactas */
+
+@media (max-width: 420px) {
+
+    .library-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .library-material__actions .library-action svg {
+        display: none;
+    }
+
+    .library-material__actions .library-action {
+        padding-inline: var(--space-2);
+    }
+
+}
+
+
+/* ========================================
+   REFINAMENTO DA BIBLIOTECA — MOBILE
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    /* Campos de filtragem */
+
+    .library-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+    }
+
+    .library-field--search {
+        grid-column: auto;
+    }
+
+    .library-field .form-input,
+    .library-field .form-select {
+        min-height: 44px;
+    }
+
+    /* Ações dos materiais */
+
+    .library-material__actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-2);
+    }
+
+    .library-material__actions > * {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .library-duplicate-form {
+        width: 100%;
+    }
+
+    .library-material__actions .library-action {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        min-height: 52px;
+
+        padding: var(--space-2);
+        gap: var(--space-1);
+
+        font-size: var(--font-size-xs);
+    }
+
+    .library-material__actions .library-action svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Informações do material */
+
+    .library-material__info {
+        gap: var(--space-1);
+    }
+
+    .library-material__meta {
+        gap: var(--space-1) var(--space-2);
+    }
+
+    .library-material {
+        padding: var(--space-4);
+    }
+
+}

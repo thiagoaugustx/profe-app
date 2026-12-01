@@ -1,3 +1,4 @@
+
 from django import forms
 
 from .models import Material
@@ -21,6 +22,7 @@ class MaterialForm(forms.ModelForm):
             ),
         }
 
+
 class MaterialFilterForm(forms.Form):
 
     q = forms.CharField(
@@ -28,7 +30,12 @@ class MaterialFilterForm(forms.Form):
         required=False,
         max_length=200,
         widget=forms.TextInput(
-            attrs={"placeholder": "Digite o título..."}
+            attrs={
+                "class": "form-input",
+                "type": "search",
+                "placeholder": "Pesquisar material...",
+                "autocomplete": "off",
+            }
         ),
     )
 
@@ -39,6 +46,11 @@ class MaterialFilterForm(forms.Form):
             ("", "Todas as disciplinas"),
             *Material.Subject.choices,
         ],
+        widget=forms.Select(
+            attrs={
+                "class": "form-select",
+            }
+        ),
     )
 
     material_type = forms.ChoiceField(
@@ -48,4 +60,9 @@ class MaterialFilterForm(forms.Form):
             ("", "Todos os tipos"),
             *Material.MaterialType.choices,
         ],
+        widget=forms.Select(
+            attrs={
+                "class": "form-select",
+            }
+        ),
     )

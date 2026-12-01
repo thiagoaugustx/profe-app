@@ -1,71 +1,238 @@
 
+{% extends "layouts/app.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+{% block title %}Copiar material | Profê{% endblock %}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block extra_css %}
+    {{ block.super }}
 
-    <title>Copiar material | Profê</title>
+    <link rel="stylesheet"
+          href="{% static 'css/material-copy.css' %}">
+{% endblock %}
 
-<script src="{% static 'materials/js/copy_material.js' %}" defer></script>
+{% block content %}
 
-</head>
+<div class="material-copy">
 
-<body>
+    <header class="page-heading copy-heading">
 
-    <main>
+        <a href="{% url 'materials:list' %}"
+           class="copy-back">
 
-        <h1>Copiar material pedagógico</h1>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
 
-        <h2>{{ material.title }}</h2>
+                <path d="m12 19-7-7 7-7M5 12h14"/>
+
+            </svg>
+
+            Voltar à biblioteca
+
+        </a>
+
+        <h1>Copiar conteúdo</h1>
 
         <p>
-            Disciplina: {{ material.get_subject_display }}
+            Reutilize seus materiais pedagógicos
+            em outros editores de documentos.
         </p>
 
-        <p>
-            Tipo: {{ material.get_material_type_display }}
-        </p>
+    </header>
 
-        <p>
-            Copie o conteúdo abaixo e cole no Word
-            ou em outro editor de texto.
-        </p>
+    <section class="card copy-card"
+             aria-labelledby="copy-material-title">
 
-        <label for="material-content">
-            Conteúdo do material:
-        </label>
+        <!-- Identificação do material -->
 
-        <textarea
-            id="material-content"
-            rows="15"
-            cols="60"
-            readonly
-        >
+        <div class="copy-summary">
+
+            <div class="copy-summary__icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="5" y="3"
+                          width="14" height="18" rx="2"/>
+
+                    <path d="M9 8h6M9 12h6M9 16h4"/>
+
+                </svg>
+
+            </div>
+
+            <div class="copy-summary__info">
+
+                <h2 id="copy-material-title">
+                    {{ material.title }}
+                </h2>
+
+                <div class="copy-summary__meta">
+
+                    <span class="copy-tag">
+                        {{ material.get_subject_display }}
+                    </span>
+
+                    <span>
+                        {{ material.get_material_type_display }}
+                    </span>
+
+                </div>
+
+                <p class="copy-summary__date">
+
+                    Atualizado em
+
+                    <time datetime="{{ material.updated_at|date:'c' }}">
+                        {{ material.updated_at|date:"d/m/Y H:i" }}
+                    </time>
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Conteúdo -->
+
+        <div class="copy-content">
+
+            <div class="copy-content__heading">
+
+                <label for="material-content">
+                    Conteúdo do material
+                </label>
+
+                <span class="copy-readonly">
+                    Somente leitura
+                </span>
+
+            </div>
+
+            <textarea
+                id="material-content"
+                class="copy-textarea"
+                rows="16"
+                aria-describedby="copy-instructions"
+                readonly
+            >
 {{ material.content }}</textarea>
 
-        <div>
+        </div>
 
-            <button type="button" id="copy-button">
+        <!-- Orientações -->
+
+        <div class="copy-note">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="12" r="9"/>
+
+                <path d="M12 11v5M12 8h.01"/>
+
+            </svg>
+
+            <p id="copy-instructions">
+
+                O conteúdo será copiado como texto simples.
+                Cole-o no Word ou em outro editor de documentos
+                para realizar a formatação final.
+
+            </p>
+
+        </div>
+
+        <!-- Mensagem de retorno -->
+
+        <p id="copy-status"
+           class="copy-status"
+           role="status"></p>
+
+        <noscript>
+
+            <p>
+                Selecione o conteúdo acima e utilize
+                a função de copiar do seu dispositivo.
+            </p>
+
+        </noscript>
+
+        <!-- Ações -->
+
+        <div class="copy-actions">
+
+            <a href="{% url 'materials:edit' material.pk %}"
+               class="btn btn--secondary">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 20h9"/>
+                    <path d="m16 4 4 4L9 19l-5 1 1-5Z"/>
+
+                </svg>
+
+                Editar material
+
+            </a>
+
+            <button type="button"
+                    id="copy-button"
+                    class="btn btn--primary">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="5" y="4"
+                          width="14" height="17" rx="2"/>
+
+                    <rect x="9" y="2"
+                          width="6" height="4" rx="1"/>
+
+                    <path d="M9 11h6M9 15h6"/>
+
+                </svg>
+
                 Copiar conteúdo
+
             </button>
 
         </div>
 
-        <p id="copy-status" role="status"></p>
+    </section>
 
-        <p>
-            O conteúdo será copiado como texto simples.
-        </p>
+</div>
 
-        <a href="{% url 'materials:list' %}">
-            Voltar para a biblioteca
-        </a>
+{% endblock %}
 
-    </main>
+{% block extra_js %}
+    {{ block.super }}
 
-</body>
-</html>
+    <script src="{% static 'materials/js/copy_material.js' %}"
+            defer></script>
+{% endblock %}
